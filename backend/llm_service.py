@@ -25,16 +25,14 @@ else:
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("jaanch.llm_service")
 
-# Candidate models ordered by low-latency availability and performance
+# Candidate models ordered by performance and active availability
 CANDIDATE_MODELS = [
     "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-flash-latest",
-    "gemini-3.5-flash",
     "gemini-3.8-flash",
     "gemini-3.7-flash",
     "gemini-3.6-flash",
-    "gemini-pro-latest"
+    "gemini-3.5-flash",
+    "gemini-flash-latest"
 ]
 
 # Check SDK availability
@@ -55,7 +53,12 @@ except ImportError:
     pass
 
 from backend.schemas import validate_and_normalize_result
-from backend.prompts import build_text_analysis_prompt, build_image_analysis_prompt
+from backend.prompts import (
+    build_text_analysis_prompt,
+    build_image_analysis_prompt,
+    build_video_analysis_prompt,
+    build_report_translation_prompt
+)
 
 
 def get_api_key() -> str:
@@ -88,6 +91,23 @@ def extract_json_from_response(raw_text: str) -> dict:
     if match:
         try:
             return json.loads(match.group(1))
+        except json.JSONDecodeError:
+            pass
+
+    # Attempt to fix truncated JSON by finding outermost { and closing open braces
+    if text.startswith("{"):
+        trimmed = text
+        # Remove trailing comma or partial field if present
+        trimmed = re.sub(r",\s*$", "", trimmed)
+        trimmed = re.sub(r',\s*"[^"]*":?\s*$', "", trimmed)
+        open_braces = trimmed.count("{") - trimmed.count("}")
+        open_brackets = trimmed.count("[") - trimmed.count("]")
+        if open_brackets > 0:
+            trimmed += "]" * open_brackets
+        if open_braces > 0:
+            trimmed += "}" * open_braces
+        try:
+            return json.loads(trimmed)
         except json.JSONDecodeError:
             pass
 
@@ -138,6 +158,7 @@ class LLMService:
                     logger.info(f"Invoking google.genai with model: {model_name}")
                     config = genai_types.GenerateContentConfig(
                         temperature=0.1,
+                        max_output_tokens=8192,
                         response_mime_type="application/json"
                     )
                     response = self.genai_client.models.generate_content(
@@ -162,6 +183,7 @@ class LLMService:
                         prompt,
                         generation_config=genai_legacy.types.GenerationConfig(
                             temperature=0.1,
+                            max_output_tokens=8192,
                             response_mime_type="application/json"
                         )
                     )
@@ -224,7 +246,59 @@ class LLMService:
 
         raise RuntimeError(f"All candidate multimodal models failed. Last error: {last_err}")
 
-    def analyze_text(self, text: str, language: str = "same") -> Dict[str, Any]:
+    def _generate_video(self, video_bytes: bytes, mime_type: str, prompt: str) -> str:
+        """Invokes Multimodal LLM with video byte payload."""
+        if not self.is_configured():
+            raise ValueError("GEMINI_API_KEY / LLM_API_KEY is not configured on the server.")
+
+        last_err = None
+
+        # 1. Try google.genai modern SDK
+        if GOOGLE_GENAI_AVAILABLE and hasattr(self, "genai_client"):
+            for model_name in CANDIDATE_MODELS:
+                try:
+                    logger.info(f"Invoking video google.genai with model: {model_name}")
+                    part = genai_types.Part.from_bytes(data=video_bytes, mime_type=mime_type)
+                    config = genai_types.GenerateContentConfig(
+                        temperature=0.1,
+                        response_mime_type="application/json"
+                    )
+                    response = self.genai_client.models.generate_content(
+                        model=model_name,
+                        contents=[part, prompt],
+                        config=config
+                    )
+                    if response and response.text:
+                        return response.text
+                except Exception as e:
+                    logger.warning(f"Video google.genai model {model_name} failed: {e}")
+                    last_err = e
+                    continue
+
+        # 2. Fallback to google.generativeai legacy SDK
+        if GENAI_LEGACY_AVAILABLE:
+            for model_name in CANDIDATE_MODELS:
+                try:
+                    logger.info(f"Invoking video google.generativeai legacy with model: {model_name}")
+                    model = genai_legacy.GenerativeModel(model_name)
+                    part = {"mime_type": mime_type, "data": video_bytes}
+                    response = model.generate_content(
+                        [part, prompt],
+                        generation_config=genai_legacy.types.GenerationConfig(
+                            temperature=0.1,
+                            response_mime_type="application/json"
+                        )
+                    )
+                    if response and response.text:
+                        return response.text
+                except Exception as e:
+                    logger.warning(f"Video legacy model {model_name} failed: {e}")
+                    last_err = e
+                    continue
+
+        raise RuntimeError(f"All candidate video models failed. Last error: {last_err}")
+
+    def analyze_text(self, text: str, language: str = "same", analysis_mode: str = "medical_science") -> Dict[str, Any]:
         """
         Analyzes health claims inside raw text messages against clinical evidence.
         Stateless, memory-only execution.
@@ -232,12 +306,13 @@ class LLMService:
         if not text or not text.strip():
             raise ValueError("Input message text cannot be empty.")
 
-        prompt = build_text_analysis_prompt(text.strip(), language)
+        prompt = build_text_analysis_prompt(text.strip(), language, analysis_mode)
         raw_response = self._generate_text(prompt)
         parsed_json = extract_json_from_response(raw_response)
+        parsed_json["analysis_mode"] = analysis_mode
         return validate_and_normalize_result(parsed_json, source_type="text")
 
-    def analyze_image(self, image_bytes: bytes, mime_type: str = "image/jpeg", language: str = "same") -> Dict[str, Any]:
+    def analyze_image(self, image_bytes: bytes, mime_type: str = "image/jpeg", language: str = "same", analysis_mode: str = "medical_science") -> Dict[str, Any]:
         """
         Performs genuine multimodal OCR and clinical verification on an uploaded image.
         Processes image in memory without persistent disk storage.
@@ -252,11 +327,48 @@ class LLMService:
         except Exception as e:
             raise ValueError(f"Invalid or corrupted image format: {e}")
 
-        prompt = build_image_analysis_prompt(language)
+        prompt = build_image_analysis_prompt(language, analysis_mode)
         raw_response = self._generate_multimodal(pil_image, prompt)
         parsed_json = extract_json_from_response(raw_response)
+        parsed_json["analysis_mode"] = analysis_mode
         return validate_and_normalize_result(parsed_json, source_type="image")
+
+    def analyze_video(self, video_bytes: bytes, mime_type: str = "video/mp4", language: str = "same", analysis_mode: str = "medical_science") -> Dict[str, Any]:
+        """
+        Performs multimodal video analysis: transcribing spoken audio, reading on-screen text,
+        extracting timestamped claims, and evaluating evidence.
+        """
+        if not video_bytes:
+            raise ValueError("Uploaded video payload contains 0 bytes.")
+
+        prompt = build_video_analysis_prompt(language, analysis_mode)
+        raw_response = self._generate_video(video_bytes, mime_type, prompt)
+        parsed_json = extract_json_from_response(raw_response)
+        parsed_json["analysis_mode"] = analysis_mode
+        return validate_and_normalize_result(parsed_json, source_type="video")
+
+    def translate_report(self, report_data: dict, target_language: str) -> Dict[str, Any]:
+        """
+        Translates a complete generated Jaanch report into the target language
+        without re-verifying claims or modifying clinical classifications.
+        """
+        if not report_data:
+            raise ValueError("No report data provided for translation.")
+
+        prompt = build_report_translation_prompt(report_data, target_language)
+        raw_response = self._generate_text(prompt)
+        parsed_json = extract_json_from_response(raw_response)
+        
+        # Guarantee preservation of source_type and analysis_mode
+        if "source_type" in report_data:
+            parsed_json["source_type"] = report_data["source_type"]
+        if "analysis_mode" in report_data:
+            parsed_json["analysis_mode"] = report_data["analysis_mode"]
+            
+        parsed_json["report_language"] = target_language
+        return validate_and_normalize_result(parsed_json, source_type=parsed_json.get("source_type", "text"))
 
 
 # Global service instance
 llm_service = LLMService()
+

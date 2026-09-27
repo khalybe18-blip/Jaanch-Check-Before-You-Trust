@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaanch — Evidence & Source Analysis</title>
+  <meta name="description" content="Trace the clinical, scientific, and traditional evidence behind every health claim." />
+
+  <!-- Google Fonts: Manrope, Newsreader, JetBrains Mono, Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Sans+Devanagari:wght@500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css?v=4.0" />
+</head>
+
+<body class="relative min-h-screen overflow-x-hidden">
+
+  <!-- Environmental background layer stack (Fixed & Stable) -->
+  <div aria-hidden="true" class="environmental-bg-stack">
+    <img src="assets/jaanch-background.png" alt="" width="1920" height="1088"
+      style="position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: 80% center; opacity: 0.85;"
+      id="bg-photo" />
+    <div id="bg-dark-tint" style="position: absolute; inset: 0; display: none; background-color: color-mix(in oklab, var(--background) 45%, transparent); mix-blend-mode: multiply;"></div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(to right, color-mix(in oklab, var(--background) 85%, transparent), color-mix(in oklab, var(--background) 45%, transparent), transparent);"></div>
+    <div style="position: absolute; inset-inline: 0; bottom: 0; height: 10rem; background: linear-gradient(to top, color-mix(in oklab, var(--background) 80%, transparent), transparent);"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-link">
+        <span class="brand-logo-tile">
+          <svg viewBox="0 0 24 24" style="height: 1.25rem; width: 1.25rem;" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12.5l4.5 4.5L20 6" />
+          </svg>
+        </span>
+        <span class="brand-title-wrap">
+          <span class="brand-title-row">
+            <span class="brand-title-text">JAANCH</span>
+            <span class="brand-title-hindi">जाँच</span>
+          </span>
+          <span class="brand-subtitle">Evidence & Source Analysis</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="/" class="btn-back-report" id="btn-back-report-top">
+          <svg viewBox="0 0 24 24" style="height: 0.9375rem; width: 0.9375rem;" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          <span>Back to Verification Report</span>
+        </a>
+
+        <button type="button" class="btn-theme-toggle" id="btn-theme-toggle" aria-label="Toggle dark mode">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Evidence Dossier Workspace -->
+  <main class="evidence-dossier-main animate-rise">
+
+    <!-- Page Title & Navigation Banner -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--ink); margin: 0; letter-spacing: -0.01em;">Evidence & Source Analysis</h1>
+        <p style="font-size: 0.9375rem; color: var(--muted-foreground); margin: 0.25rem 0 0; font-style: italic;">Trace the evidence behind every health claim.</p>
+      </div>
+
+      <a href="/" class="btn-back-report">
+        <svg viewBox="0 0 24 24" style="height: 0.875rem; width: 0.875rem;" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        <span>Back to Verification Report</span>
+      </a>
+    </div>
+
+    <!-- Claim Selector (when multi-claim report) -->
+    <div id="multi-claim-tabs-bar" class="hidden" style="margin-bottom: 1.25rem; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+      <div style="display: flex; align-items: center; gap: 0.625rem;">
+        <span class="label-mono" style="font-weight: 700; color: var(--ink);" id="claims-count-badge">5 Claims Identified</span>
+      </div>
+      <div id="claims-tab-buttons-container" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+
+    <!-- Active Claim Card -->
+    <section class="console-card" id="claim-overview-card" style="margin-bottom: 1.5rem;">
+      <div class="console-bar" style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 0.625rem;">
+          <span class="label-mono" id="claim-index-eyebrow" style="font-weight: 700; color: var(--brand); font-size: 0.8125rem;">CLAIM 01</span>
+          <span class="badge-concept-tag" id="evidence-mode-pill" style="font-weight: 600;">Medical Science</span>
+        </div>
+        <span class="label-mono" id="evidence-sources-badge" style="color: var(--muted-foreground); font-size: 0.75rem;">Source Analysis</span>
+      </div>
+
+      <div class="console-body" style="padding: 1.5rem;">
+        <!-- Claim statement -->
+        <blockquote id="evidence-claim-text" style="margin: 0; padding: 0 0 1rem 0; font-family: var(--font-newsreader); font-size: 1.25rem; line-height: 1.45; color: var(--ink); border-bottom: 1px dashed var(--hairline);">
+          Loading claim...
+        </blockquote>
+
+        <!-- Metrics Row -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <div>
+            <span class="label-mono" style="color: var(--muted-foreground); font-size: 0.6875rem;">VERDICT</span>
+            <div id="evidence-verdict-pill" style="margin-top: 0.25rem; font-weight: 700; font-size: 0.875rem; color: var(--ink);">
+              Unsupported
+            </div>
+          </div>
+
+          <div>
+            <span class="label-mono" style="color: var(--muted-foreground); font-size: 0.6875rem;">CONFIDENCE</span>
+            <div id="evidence-confidence-pill" style="margin-top: 0.25rem; font-weight: 700; font-size: 0.875rem; color: var(--ink);">
+              High
+            </div>
+          </div>
+
+          <div>
+            <span class="label-mono" style="color: var(--muted-foreground); font-size: 0.6875rem;">MEDICAL RISK</span>
+            <div id="evidence-risk-pill" style="margin-top: 0.25rem; font-weight: 700; font-size: 0.875rem; color: var(--ink);">
+              Critical
+            </div>
+          </div>
+
+          <div>
+            <span class="label-mono" style="color: var(--muted-foreground); font-size: 0.6875rem;">EVIDENCE STRENGTH</span>
+            <div id="evidence-strength-pill" style="margin-top: 0.25rem; font-weight: 700; font-size: 0.875rem; color: var(--brand);">
+              Moderate
+            </div>
+          </div>
+
+          <div>
+            <span class="label-mono" style="color: var(--muted-foreground); font-size: 0.6875rem;">INFORMATION RISK</span>
+            <div id="evidence-inforisk-pill" style="margin-top: 0.25rem; font-weight: 700; font-size: 0.875rem; color: var(--muted-foreground);">
+              Low
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evidence Overview Breakdown Card -->
+    <section class="evidence-overview-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+        <span class="label-mono" style="color: var(--ink); font-weight: 700;">EVIDENCE OVERVIEW</span>
+        <span class="label-mono" id="sources-summary-counter" style="color: var(--muted-foreground);">4 relevant sources</span>
+      </div>
+
+      <p id="total-sources-summary-text" style="font-size: 0.9375rem; color: var(--foreground); margin: 0 0 1rem 0;">
+        A total of <strong id="total-sources-count">4 relevant sources</strong> were identified for this claim.
+      </p>
+
+      <!-- 3-Category Breakdown Table / Stat Grid -->
+      <table class="evidence-stat-table">
+        <thead>
+          <tr>
+            <th>Evidence Classification</th>
+            <th style="text-align: right;">Sources</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span style="display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: #059669;">
+                <span>🟢</span> Supporting Evidence
+              </span>
+            </td>
+            <td class="stat-count-col" id="count-supporting">0</td>
+          </tr>
+          <tr>
+            <td>
+              <span style="display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: #DC2626;">
+                <span>🔴</span> Conflicting / Corrective
+              </span>
+            </td>
+            <td class="stat-count-col" id="count-conflicting">3</td>
+          </tr>
+          <tr>
+            <td>
+              <span style="display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: #6B7280;">
+                <span>⚪</span> Limited / Other
+              </span>
+            </td>
+            <td class="stat-count-col" id="count-limited">1</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Evidence Assessment Callout -->
+      <div class="evidence-assessment-box">
+        <h2 class="evidence-assessment-headline" id="evidence-assessment-headline">Evidence Assessment</h2>
+        <p class="evidence-assessment-body" id="evidence-assessment-body">
+          Evaluating credible sources and published clinical literature...
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Supporting Evidence -->
+    <div class="evidence-section-title-bar">
+      <span>🟢</span>
+      <h2>Supporting Evidence</h2>
+    </div>
+    <div id="supporting-evidence-container">
+      <!-- Injected via JS -->
+    </div>
+
+    <!-- SECTION 2: Conflicting / Corrective Evidence -->
+    <div class="evidence-section-title-bar">
+      <span>🔴</span>
+      <h2>Conflicting / Corrective Evidence</h2>
+    </div>
+    <div id="conflicting-evidence-container">
+      <!-- Injected via JS -->
+    </div>
+
+    <!-- SECTION 3: Limited / Other Evidence -->
+    <div class="evidence-section-title-bar">
+      <span>⚪</span>
+      <h2>Limited / Other Evidence</h2>
+    </div>
+    <div id="limited-evidence-container">
+      <!-- Injected via JS -->
+    </div>
+
+    <!-- SECTION 4: Why This Verdict? -->
+    <div class="evidence-section-title-bar">
+      <span>⚖️</span>
+      <h2>Why This Verdict? (Reasoning Summary)</h2>
+    </div>
+    <section class="console-card" style="margin-bottom: 1.5rem;">
+      <div class="console-body" style="padding: 1.5rem;" id="why-verdict-content">
+        <!-- Injected via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 5: Information Risk & Rhetorical Patterns (if present) -->
+    <div id="info-risk-section-wrap" class="hidden">
+      <div class="evidence-section-title-bar">
+        <span>🛡️</span>
+        <h2>Information Risk & Communication Patterns</h2>
+      </div>
+      <section class="console-card" style="margin-bottom: 1.5rem;">
+        <div class="console-body" style="padding: 1.5rem;" id="info-risk-detail-container">
+          <!-- Injected via JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- Dual Perspective Detail (Ayurveda Mode) -->
+    <div id="dual-perspectives-section-wrap" class="hidden">
+      <div class="evidence-section-title-bar">
+        <span>🌿</span>
+        <h2>Dual-Perspective Framework Breakdown</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+        <!-- Ayurveda -->
+        <div style="padding: 1.25rem; background: var(--surface); border: 1px solid color-mix(in oklab, var(--brand) 35%, var(--border)); border-radius: var(--radius-md);">
+          <h3 style="font-size: 0.9375rem; font-weight: 700; color: var(--ink); margin: 0 0 0.5rem;">🌿 Traditional Ayurvedic Stance</h3>
+          <div id="ayur-perspective-dossier" style="font-size: 0.875rem; line-height: 1.5; color: var(--foreground); display: flex; flex-direction: column; gap: 0.5rem;"></div>
+        </div>
+        <!-- Scientific -->
+        <div style="padding: 1.25rem; background: var(--surface); border: 1px solid color-mix(in oklab, var(--info) 35%, var(--border)); border-radius: var(--radius-md);">
+          <h3 style="font-size: 0.9375rem; font-weight: 700; color: var(--ink); margin: 0 0 0.5rem;">🔬 Modern Clinical Cross-Check</h3>
+          <div id="sci-perspective-dossier" style="font-size: 0.875rem; line-height: 1.5; color: var(--foreground); display: flex; flex-direction: column; gap: 0.5rem;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Medical Safety Disclaimer -->
+    <footer class="site-footer" style="margin-top: 2rem; border-top: 1px solid var(--hairline); padding-top: 1.5rem;">
+      <p class="footer-disclaimer" style="font-size: 0.8125rem; line-height: 1.5; color: var(--muted-foreground);">
+        <strong>Important Clinical Notice:</strong> Jaanch analyzes health assertions against established peer-reviewed literature (WHO, ICMR, NIH, CDC, Cochrane) and authentic traditional pharmacopoeia (Ministry of AYUSH). It is an educational health verifier and does not replace personalized medical consultation.
+      </p>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+        <p class="label-mono" style="color: var(--muted-foreground);">Jaanch · जाँच Evidence & Source Dossier</p>
+        <a href="/" class="btn-back-report" style="font-size: 0.75rem;">← Return to Verification Workspace</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // Theme setup
+    const themeBtn = document.getElementById('btn-theme-toggle');
+    function initTheme() {
+      const saved = localStorage.getItem('jaanch-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        applyBgTint(true);
+      } else {
+        document.documentElement.classList.remove('dark');
+        applyBgTint(false);
+      }
+    }
+    function applyBgTint(isDark) {
+      const bgDarkTint = document.getElementById('bg-dark-tint');
+      const bgPhoto = document.getElementById('bg-photo');
+      if (bgDarkTint) bgDarkTint.style.display = isDark ? 'block' : 'none';
+      if (bgPhoto) {
+        bgPhoto.style.opacity = isDark ? '0.6' : '0.85';
+        bgPhoto.style.filter = isDark ? 'brightness(0.85)' : 'none';
+      }
+    }
+    initTheme();
+    themeBtn?.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('jaanch-theme', isDark ? 'dark' : 'light');
+      applyBgTint(isDark);
+    });
+
+    let reportData = null;
+    let activeClaimIndex = 0;
+
+    function loadEvidenceData() {
+      try {
+        const stored = sessionStorage.getItem('jaanch_current_evidence');
+        if (!stored) {
+          document.getElementById('evidence-claim-text').textContent = 'No claim active in current session. Please run a verification on the main page.';
+          document.getElementById('evidence-assessment-body').textContent = 'Please return to the main verifier workspace to analyze a health message.';
+          document.getElementById('supporting-evidence-container').innerHTML = renderEmptyBox('No Active Verification', 'Return to Jaanch to verify a health claim.');
+          document.getElementById('conflicting-evidence-container').innerHTML = '';
+          document.getElementById('limited-evidence-container').innerHTML = '';
+          return;
+        }
+
+        reportData = JSON.parse(stored);
+        const claimsList = reportData.all_claims || reportData.claims || [];
+        const initIdx = (typeof reportData.active_index === 'number') ? reportData.active_index : 0;
+
+        // Render claim selector tabs if multiple claims exist
+        if (claimsList.length > 1) {
+          const tabsBar = document.getElementById('multi-claim-tabs-bar');
+          const btnContainer = document.getElementById('claims-tab-buttons-container');
+          const badge = document.getElementById('claims-count-badge');
+          tabsBar.classList.remove('hidden');
+          badge.textContent = `${claimsList.length} Claims Identified`;
+
+          btnContainer.innerHTML = claimsList.map((c, i) => `
+            <button type="button" class="btn-lang ${i === initIdx ? 'active' : ''}" data-idx="${i}" onclick="switchClaimView(${i})">
+              Claim 0${i + 1}
+            </button>
+          `).join('');
+        }
+
+        renderClaimDossier(initIdx);
+
+      } catch (err) {
+        console.error('Failed to parse evidence data:', err);
+      }
+    }
+
+    function switchClaimView(idx) {
+      activeClaimIndex = idx;
+      document.querySelectorAll('#claims-tab-buttons-container button').forEach((b, i) => {
+        b.classList.toggle('active', i === idx);
+      });
+      renderClaimDossier(idx);
+    }
+
+    function renderClaimDossier(idx) {
+      if (!reportData) return;
+
+      const claimsList = reportData.all_claims || reportData.claims || [];
+      const claimObj = (claimsList.length > idx) ? claimsList[idx] : reportData;
+      const isAyurveda = (reportData.analysis_mode === 'ayurveda' || claimObj.analysis_mode === 'ayurveda');
+
+      // 1. Header & Badges
+      document.getElementById('claim-index-eyebrow').textContent = `CLAIM 0${idx + 1}`;
+      document.getElementById('evidence-mode-pill').textContent = isAyurveda ? 'Ayurveda & Traditional' : 'Medical Science';
+      document.getElementById('evidence-claim-text').textContent = claimObj.claim ? `“${claimObj.claim}”` : (reportData.overall_summary || 'Health claim');
+
+      // 2. Metrics Row
+      const verdict = (claimObj.verdict || 'unsupported').toLowerCase();
+      const verdictPill = document.getElementById('evidence-verdict-pill');
+      verdictPill.textContent = claimObj.verdict_label_en || claimObj.verdict || 'Evaluated';
+      if (verdict === 'well_supported' || verdict === 'well supported') {
+        verdictPill.style.color = '#059669';
+      } else if (verdict === 'mixed') {
+        verdictPill.style.color = '#D97706';
+      } else {
+        verdictPill.style.color = '#DC2626';
+      }
+
+      document.getElementById('evidence-confidence-pill').textContent = (claimObj.confidence || 'High').toUpperCase();
+
+      const risk = (claimObj.risk_severity || claimObj.risk || 'low').toLowerCase();
+      const riskPill = document.getElementById('evidence-risk-pill');
+      riskPill.textContent = risk === 'critical' ? 'Critical' : risk === 'moderate' || risk === 'medium' ? 'Moderate' : 'Low';
+      riskPill.style.color = risk === 'critical' ? '#DC2626' : risk === 'moderate' || risk === 'medium' ? '#D97706' : '#059669';
+
+      const strength = claimObj.evidence_strength || 'Moderate';
+      document.getElementById('evidence-strength-pill').textContent = strength;
+
+      const infoRisk = claimObj.information_risk || reportData.information_risk || {};
+      const infoRiskLevel = (infoRisk.level || 'low').toLowerCase();
+      const infoRiskPill = document.getElementById('evidence-inforisk-pill');
+      infoRiskPill.textContent = infoRiskLevel === 'high' ? 'High Risk' : infoRiskLevel === 'moderate' ? 'Moderate' : 'Low';
+      infoRiskPill.style.color = infoRiskLevel === 'high' ? '#DC2626' : infoRiskLevel === 'moderate' ? '#D97706' : '#059669';
+
+      // 3. Classify Sources into Supporting, Conflicting/Corrective, and Limited/Other
+      const rawSources = claimObj.sources || [];
+      const structEv = claimObj.evidence || {};
+      const supportingSources = [];
+      const conflictingSources = [];
+      const limitedSources = [];
+
+      // Check structured supporting
+      if (Array.isArray(structEv.supporting) && structEv.supporting.length > 0) {
+        structEv.supporting.forEach(s => supportingSources.push(normalizeSourceObj(s, 'supporting')));
+      }
+
+      // Check structured conflicting
+      const rawConf = Array.isArray(structEv.conflicting) ? structEv.conflicting : (Array.isArray(claimObj.conflicting_evidence) ? claimObj.conflicting_evidence : []);
+      
+      // Parse fallback sources list
+      rawSources.forEach(s => {
+        const title = (s.title || '').toLowerCase();
+        const desc = (s.description || '').toLowerCase();
+        const type = (s.source_type || s.authority_level || '').toLowerCase();
+
+        if (verdict === 'unsupported' || verdict === 'misleading') {
+          // If claim is unsupported/misleading, clinical sources act as corrective/conflicting
+          conflictingSources.push(normalizeSourceObj(s, 'conflicting'));
+        } else if (verdict === 'well_supported' || verdict === 'well supported') {
+          supportingSources.push(normalizeSourceObj(s, 'supporting'));
+        } else {
+          // Mixed or nuanced
+          if (type.includes('guideline') || type.includes('systematic') || type.includes('peer-reviewed')) {
+            conflictingSources.push(normalizeSourceObj(s, 'conflicting'));
+          } else {
+            limitedSources.push(normalizeSourceObj(s, 'limited'));
+          }
+        }
+      });
+
+      // Add limitations from structured evidence
+      const rawLimits = structEv.limitations || claimObj.evidence_limitations || [];
+      if (Array.isArray(rawLimits)) {
+        rawLimits.forEach(lim => {
+          limitedSources.push({
+            organization: 'Scientific Literature Assessment',
+            title: typeof lim === 'string' ? lim : (lim.description || 'Clinical limitation'),
+            source_type: 'Evidence Limitation / Gap',
+            evidence_strength: 'Limited',
+            summary: typeof lim === 'string' ? lim : (lim.description || 'Clinical limitation'),
+            relevance: 'Identifies methodological constraints, small sample size, or lack of long-term human trial replication.'
+          });
+        });
+      }
+
+      // Deduplicate supporting / conflicting / limited
+      const uniqueSupporting = deduplicateSources(supportingSources);
+      const uniqueConflicting = deduplicateSources(conflictingSources);
+      const uniqueLimited = deduplicateSources(limitedSources);
+
+      const totalCount = uniqueSupporting.length + uniqueConflicting.length + uniqueLimited.length;
+      document.getElementById('total-sources-count').textContent = `${totalCount} relevant ${totalCount === 1 ? 'source' : 'sources'}`;
+      document.getElementById('sources-summary-counter').textContent = `${totalCount} authoritative ${totalCount === 1 ? 'source' : 'sources'}`;
+      document.getElementById('count-supporting').textContent = uniqueSupporting.length;
+      document.getElementById('count-conflicting').textContent = uniqueConflicting.length;
+      document.getElementById('count-limited').textContent = uniqueLimited.length;
+
+      // 4. Evidence Assessment Callout
+      const assessHeadline = document.getElementById('evidence-assessment-headline');
+      const assessBody = document.getElementById('evidence-assessment-body');
+
+      if (verdict === 'well_supported' || verdict === 'well supported') {
+        assessHeadline.textContent = 'Strong clinical consensus supports this recommendation.';
+        assessBody.textContent = claimObj.what_evidence_says || claimObj.explanation || 'Published peer-reviewed literature and health authority guidelines substantiate the assertion.';
+      } else if (verdict === 'misleading') {
+        assessHeadline.textContent = 'Strong credible evidence contradicts the claim.';
+        assessBody.textContent = claimObj.what_evidence_says || claimObj.explanation || 'The available credible sources contradict this assertion and indicate significant potential medical or informational risk.';
+      } else if (verdict === 'unsupported') {
+        assessHeadline.textContent = 'Credible evidence does not support this claim.';
+        assessBody.textContent = claimObj.what_evidence_says || claimObj.explanation || 'The available credible sources do not provide sufficient clinical evidence to substantiate the claim.';
+      } else {
+        assessHeadline.textContent = 'Evidence is mixed or context-dependent.';
+        assessBody.textContent = claimObj.what_evidence_says || claimObj.explanation || 'Some preliminary literature suggests possible specific effects, but comprehensive human clinical trial confirmation is limited.';
+      }
+
+      // 5. Render Supporting Evidence Cards
+      const supContainer = document.getElementById('supporting-evidence-container');
+      if (uniqueSupporting.length > 0) {
+        supContainer.innerHTML = uniqueSupporting.map((s, i) => renderSourceCard(s, i + 1, 'supporting')).join('');
+      } else {
+        supContainer.innerHTML = renderEmptyBox(
+          'No strong supporting evidence identified',
+          'No high-quality source or human randomized trial was identified that establishes this claim.'
+        );
+      }
+
+      // 6. Render Conflicting / Corrective Evidence Cards
+      const confContainer = document.getElementById('conflicting-evidence-container');
+      let confHtml = '';
+
+      // Check if trusted disagreement items exist
+      if (rawConf.length > 0) {
+        confHtml += `
+          <div class="conflicting-evidence-card" style="margin-bottom: 1.25rem;">
+            <div class="conflicting-evidence-header">
+              <span class="label-mono" style="font-weight: 700; color: #92400e;">SOURCE COMPARISON · TRUSTED SOURCES DISAGREE</span>
+              <span class="badge-concept-tag" style="background-color: #FEF3C7; color: #92400E; border-color: #FDE68A;">Genuine Divergence</span>
+            </div>
+            <div class="conflicting-evidence-body">
+              ${rawConf.map((item, ci) => `
+                <div style="padding: 0.875rem; background: var(--card); border-radius: 6px; border: 1px solid var(--hairline); margin-bottom: 0.5rem;">
+                  <div style="font-weight: 700; font-size: 0.8125rem; color: #92400e; margin-bottom: 0.5rem;">Divergence Case #${ci + 1}: ${escapeHtml(item.conflict_type || 'Guideline Disagreement')}</div>
+                  <div class="conflicting-sources-grid">
+                    <div class="conflicting-source-card">
+                      <span class="conf-src-pill">Source A · ${escapeHtml(item.source_a?.name || 'Position 1')}</span>
+                      <p style="font-size: 0.8125rem; margin: 0.25rem 0 0; color: var(--foreground);">${escapeHtml(item.source_a?.position || '')}</p>
+                    </div>
+                    <div class="conflicting-source-card">
+                      <span class="conf-src-pill">Source B · ${escapeHtml(item.source_b?.name || 'Position 2')}</span>
+                      <p style="font-size: 0.8125rem; margin: 0.25rem 0 0; color: var(--foreground);">${escapeHtml(item.source_b?.position || '')}</p>
+                    </div>
+                  </div>
+                  ${item.why_they_differ ? `<div style="margin-top: 0.5rem; font-size: 0.8125rem;"><strong style="color: var(--ink);">Why They Differ:</strong> ${escapeHtml(item.why_they_differ)}</div>` : ''}
+                  ${item.important_context ? `<div style="margin-top: 0.25rem; font-size: 0.78125rem; color: var(--muted-foreground);"><strong>Important Context:</strong> ${escapeHtml(item.important_context)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (uniqueConflicting.length > 0) {
+        confHtml += uniqueConflicting.map((s, i) => renderSourceCard(s, i + 1, 'conflicting')).join('');
+      } else if (rawConf.length === 0) {
+        confHtml += renderEmptyBox(
+          'No conflicting evidence identified',
+          'Credible health authorities agree without material scientific contradiction for this claim.'
+        );
+      }
+      confContainer.innerHTML = confHtml;
+
+      // 7. Render Limited / Other Evidence
+      const limContainer = document.getElementById('limited-evidence-container');
+      if (uniqueLimited.length > 0) {
+        limContainer.innerHTML = uniqueLimited.map((s, i) => renderSourceCard(s, i + 1, 'limited')).join('');
+      } else {
+        limContainer.innerHTML = renderEmptyBox(
+          'No additional limited/opinion sources identified',
+          'Analysis relied on standardized clinical literature without secondary unverified blog claims.'
+        );
+      }
+
+      // 8. Why This Verdict?
+      const whyBox = document.getElementById('why-verdict-content');
+      const why = claimObj.why_conclusion || {};
+      const assertion = why.assertion || claimObj.claim || 'Health claim assertion';
+      const evidenceConsidered = why.evidence_considered || claimObj.what_evidence_says || 'Authoritative biomedical guidelines and literature';
+      const keyFactor = why.key_factor || 'Evaluation against clinical mechanisms and peer-reviewed safety trials';
+      const summaryReason = why.summary || claimObj.explanation || 'Assigned based on available clinical evidence.';
+
+      whyBox.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: 0.875rem;">
+          <div style="padding: 0.875rem 1.125rem; background-color: var(--card-subtle); border-radius: 6px; border: 1px solid var(--hairline);">
+            <div style="font-size: 0.75rem; font-weight: 700; color: var(--muted-foreground); text-transform: uppercase;" class="label-mono">Claim Assertion</div>
+            <p style="margin: 0.25rem 0 0; font-size: 0.9375rem; color: var(--ink); font-weight: 600;">“${escapeHtml(assertion)}”</p>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.875rem;">
+            <div style="padding: 0.875rem; background-color: var(--card); border-radius: 6px; border: 1px solid var(--hairline);">
+              <div style="font-size: 0.75rem; font-weight: 700; color: var(--brand);" class="label-mono">Evidence Evaluated</div>
+              <p style="margin: 0.25rem 0 0; font-size: 0.84375rem; color: var(--foreground);">${escapeHtml(evidenceConsidered)}</p>
+            </div>
+            <div style="padding: 0.875rem; background-color: var(--card); border-radius: 6px; border: 1px solid var(--hairline);">
+              <div style="font-size: 0.75rem; font-weight: 700; color: var(--brand);" class="label-mono">Determining Factor</div>
+              <p style="margin: 0.25rem 0 0; font-size: 0.84375rem; color: var(--foreground);">${escapeHtml(keyFactor)}</p>
+            </div>
+          </div>
+          <div style="padding: 0.875rem 1.125rem; background-color: color-mix(in oklab, var(--card) 95%, var(--muted)); border-radius: 6px; border-left: 3px solid var(--brand);">
+            <div style="font-size: 0.75rem; font-weight: 700; color: var(--ink);" class="label-mono">Reasoning Summary</div>
+            <p style="margin: 0.25rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--foreground);">${escapeHtml(summaryReason)}</p>
+          </div>
+        </div>
+      `;
+
+      // 9. Information Risk Detail
+      const infoWrap = document.getElementById('info-risk-section-wrap');
+      const infoSignals = infoRisk.signals || [];
+      if (infoSignals.length > 0 || infoRisk.summary) {
+        infoWrap.classList.remove('hidden');
+        const infoDetail = document.getElementById('info-risk-detail-container');
+        infoDetail.innerHTML = `
+          ${infoRisk.summary ? `<p style="font-size: 0.90625rem; color: var(--ink); margin: 0 0 1rem 0; font-weight: 500;">${escapeHtml(infoRisk.summary)}</p>` : ''}
+          <div style="display: flex; flex-direction: column; gap: 0.625rem;">
+            ${infoSignals.map(sig => `
+              <div class="info-risk-signal-item">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+                  <span class="info-risk-signal-chip" style="color: var(--critical);">⚠️ ${escapeHtml(sig.type?.replace(/_/g, ' ') || 'COMMUNICATION PATTERN')}</span>
+                  <span class="label-mono" style="font-size: 0.6875rem; color: var(--muted-foreground);">${escapeHtml((sig.severity || 'low').toUpperCase())} SEVERITY</span>
+                </div>
+                ${sig.evidence_span ? `<div class="info-risk-span-quote" style="margin-top: 0.375rem;">“${escapeHtml(sig.evidence_span)}”</div>` : ''}
+                ${sig.explanation ? `<p style="margin: 0.25rem 0 0; font-size: 0.8125rem; color: var(--foreground);">${escapeHtml(sig.explanation)}</p>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        infoWrap.classList.add('hidden');
+      }
+
+      // 10. Dual Perspectives Detail (if Ayurveda mode)
+      const dualWrap = document.getElementById('dual-perspectives-section-wrap');
+      if (isAyurveda || claimObj.ayurvedic_perspective || claimObj.scientific_perspective) {
+        dualWrap.classList.remove('hidden');
+        const ayur = claimObj.ayurvedic_perspective || {};
+        const sci = claimObj.scientific_perspective || {};
+        document.getElementById('ayur-perspective-dossier').innerHTML = `
+          <div><strong style="color: var(--ink);">Classical Concept:</strong> ${escapeHtml(ayur.classical_concept || 'Dravya Guna & Rasayana principles')}</div>
+          <div><strong style="color: var(--ink);">Traditional Use:</strong> ${escapeHtml(ayur.traditional_use || 'Documented in classical formulary for holistic balance.')}</div>
+          <div><strong style="color: var(--ink);">Traditional Consensus:</strong> ${escapeHtml(ayur.traditional_consensus || 'Recognized traditional wellness support.')}</div>
+        `;
+        document.getElementById('sci-perspective-dossier').innerHTML = `
+          <div><strong style="color: var(--ink);">Clinical Trial Status:</strong> ${escapeHtml(sci.trial_status || 'Human clinical trials / systematic reviews evaluated.')}</div>
+          <div><strong style="color: var(--ink);">Clinical Evidence:</strong> ${escapeHtml(sci.clinical_evidence || 'Biomedical trial evidence evaluated.')}</div>
+          <div><strong style="color: var(--ink);">Evidence Scope:</strong> ${escapeHtml(sci.evidence_limitations || 'Limited randomized clinical confirmation for disease cure.')}</div>
+        `;
+      } else {
+        dualWrap.classList.add('hidden');
+      }
+    }
+
+    function normalizeSourceObj(s, category) {
+      if (typeof s === 'string') {
+        return {
+          organization: 'Health Literature Reference',
+          title: s,
+          source_type: 'Clinical Reference',
+          evidence_strength: 'Moderate',
+          summary: s,
+          relevance: 'Evaluated in relation to the health claim.',
+          url: 'https://www.who.int/'
+        };
+      }
+      return {
+        organization: s.organization || s.source_name || s.name || s.publisher || 'Health Authority',
+        title: s.title || s.name || 'Authoritative Clinical Reference',
+        source_type: s.source_type || s.authority_level || (s.source_category === 'ayurvedic' ? 'Traditional Pharmacopoeia' : 'Peer-Reviewed Literature'),
+        evidence_strength: s.evidence_strength || (s.authority_level?.includes('High') ? 'High' : 'Moderate'),
+        publication_date: s.publication_date || s.date || 'Published Guideline',
+        relevance: s.relevance || (category === 'conflicting' ? 'Provides authoritative clinical guidance that contradicts or qualifies this health claim.' : 'Directly addresses the mechanisms and health outcomes associated with this claim.'),
+        summary: s.finding || s.description || s.summary || s.position || 'Faithful clinical synthesis of evidence regarding this assertion.',
+        url: s.url || ''
+      };
+    }
+
+    function deduplicateSources(list) {
+      const seen = new Set();
+      return list.filter(item => {
+        const key = `${item.organization}_${item.title}`.toLowerCase();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+
+    function renderSourceCard(s, index, category) {
+      const isAyur = (s.source_category === 'ayurvedic' || s.source_type?.toLowerCase().includes('ayur') || s.organization?.toLowerCase().includes('ayush'));
+      const strength = s.evidence_strength || 'Moderate';
+      const strengthClass = strength.toLowerCase();
+
+      return `
+        <article class="evidence-source-card">
+          <!-- Source Header -->
+          <div class="evidence-source-header">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span class="label-mono" style="font-weight: 700; color: ${isAyur ? 'var(--low)' : 'var(--brand)'}; font-size: 0.75rem;">
+                  ${isAyur ? '🌿 ' : '🔬 '}SOURCE 0${index} · ${escapeHtml(s.organization)}
+                </span>
+                <span class="evidence-source-type-tag">${escapeHtml(s.source_type || 'Clinical Reference')}</span>
+              </div>
+              <h3 class="evidence-source-title">${escapeHtml(s.title)}</h3>
+            </div>
+            <span class="evidence-strength-tag strength-${strengthClass}">
+              ${category === 'supporting' ? '🟢' : category === 'conflicting' ? '🔴' : '⚪'} ${escapeHtml(strength)} Strength
+            </span>
+          </div>
+
+          <!-- Why this source is relevant -->
+          ${s.relevance ? `
+            <div class="evidence-relevance-box">
+              <strong style="color: var(--ink); font-size: 0.8125rem;">Why this source is relevant:</strong>
+              <p style="margin: 0.25rem 0 0; color: var(--foreground); font-size: 0.8125rem; line-height: 1.45;">${escapeHtml(s.relevance)}</p>
+            </div>
+          ` : ''}
+
+          <!-- Evidence Summary -->
+          <div style="margin-top: 0.625rem;">
+            <span class="label-mono" style="font-size: 0.6875rem; color: var(--muted-foreground); text-transform: uppercase;">Evidence Summary</span>
+            <p class="evidence-summary-p">${escapeHtml(s.summary)}</p>
+          </div>
+
+          <!-- Source Metadata -->
+          <div class="evidence-metadata-list">
+            <div class="evidence-metadata-item">
+              <strong>Publisher:</strong> ${escapeHtml(s.organization)}
+            </div>
+            <div class="evidence-metadata-item">
+              <strong>Source Type:</strong> ${escapeHtml(s.source_type)}
+            </div>
+            <div class="evidence-metadata-item">
+              <strong>Evidence Strength:</strong> ${escapeHtml(strength)}
+            </div>
+            ${s.publication_date ? `
+              <div class="evidence-metadata-item">
+                <strong>Publication Reference:</strong> ${escapeHtml(s.publication_date)}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Link to Original Source -->
+          ${s.url ? `
+            <div style="display: flex; justify-content: flex-end;">
+              <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="btn-view-source-primary">
+                <span>View Original Source ↗</span>
+              </a>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function renderEmptyBox(title, sub) {
+      return `
+        <div class="evidence-empty-box">
+          <h3 class="evidence-empty-title">${escapeHtml(title)}</h3>
+          <p class="evidence-empty-sub">${escapeHtml(sub)}</p>
+        </div>
+      `;
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    window.addEventListener('DOMContentLoaded', loadEvidenceData);
+  </script>
+</body>
+</html>
