@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaanch | AI Health Misinformation Verification Platform</title>
+  <meta name="description"
+    content="Verify health claims, WhatsApp forwards, viral remedies, and medical screenshots against peer-reviewed evidence and clinical consensus." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Ambient Medical Backdrop Integration Layer -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="backdrop-image"></div>
+    <div class="backdrop-gradient"></div>
+    <div class="backdrop-vignette"></div>
+  </div>
+
+  <!-- Top System Trust & Health Indicator Bar -->
+  <aside class="trust-banner" aria-label="System status">
+    <div class="container trust-content">
+      <div class="trust-left">
+        <span class="trust-pill"><span class="pulse-dot"></span> Stateless Engine</span>
+        <span class="trust-text">Zero data persistence • Evidence-based clinical consensus analysis</span>
+      </div>
+      <div class="trust-right">
+        <span id="backend-status" class="status-indicator">Connecting to engine...</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg class="logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M12 8v8" />
+            <path d="M8 12h8" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="title-row">
+            <h1 class="brand-name">Jaanch <span class="brand-hindi">जाँच</span></h1>
+            <span class="badge-version">v2.0</span>
+          </div>
+          <p class="brand-tagline">Health Misinformation Verification Console</p>
+        </div>
+      </div>
+
+      <!-- Header Actions: How it Works & Theme Switcher -->
+      <div class="header-actions">
+        <button type="button" class="btn-ghost-sm" id="btn-how-it-works" aria-label="How Jaanch Works">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4" />
+            <path d="M12 8h.01" />
+          </svg>
+          <span>How It Works</span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Toggle Light / Dark Theme"
+          aria-label="Toggle dark mode">
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span class="eyebrow-text">Clinical Verification Engine</span>
+      </div>
+      <h2 class="hero-title">Check before you trust.</h2>
+      <p class="hero-description">
+        Cross-reference viral WhatsApp forwards, traditional home remedies, and medical screenshots against peer-reviewed clinical evidence and consensus (WHO, ICMR, CDC).
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Verification Workspace -->
+  <main class="container main-layout">
+
+    <!-- Purpose-Built Verification Console -->
+    <section class="workspace-card" aria-label="Verification workspace">
+
+      <!-- Mode Switcher Tabs -->
+      <div class="tab-switcher" role="tablist">
+        <button class="tab-btn active" id="tab-text" role="tab" aria-selected="true" aria-controls="panel-text">
+          <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>Text & Speech Message</span>
+        </button>
+        <button class="tab-btn" id="tab-image" role="tab" aria-selected="false" aria-controls="panel-image">
+          <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          <span>Upload Screenshot</span>
+          <span class="pill-multimodal">Vision AI</span>
+        </button>
+      </div>
+
+      <!-- PANEL 1: Text & Voice Input -->
+      <div class="tab-panel active" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+        <div class="input-container">
+          <div class="textarea-header">
+            <span class="textarea-label">Claim text or forwarded message</span>
+            <div class="textarea-actions">
+              <button type="button" class="btn-clear-text hidden" id="btn-clear-text" title="Clear message">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="textarea-wrapper">
+            <textarea id="claim-text" rows="4" maxlength="6000"
+              placeholder="Paste a WhatsApp forward, remedy claim, or viral post here... e.g. 'Drinking hot turmeric water cures stage 4 cancer in 7 days. Diabetic patients must stop insulin immediately.'"></textarea>
+          </div>
+
+          <div class="textarea-footer">
+            <div class="voice-controls-box">
+              <button type="button" class="btn-mic" id="btn-mic" title="Voice Input (Speech-to-Text)"
+                aria-label="Speech recognition">
+                <span class="mic-wave" aria-hidden="true"></span>
+                <svg class="mic-svg" id="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="23" />
+                  <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+                <span class="mic-text" id="mic-text">Voice Input</span>
+              </button>
+              <span id="mic-status-msg" class="mic-status-msg"></span>
+            </div>
+            <span class="char-count" id="char-count">0 / 6000 characters</span>
+          </div>
+        </div>
+
+        <!-- Verified Benchmark / Example Prompts -->
+        <div class="examples-section">
+          <div class="examples-header">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>Try a verified example:</span>
+          </div>
+          <div class="examples-chips" id="samples-pills-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: Image / Screenshot Input -->
+      <div class="tab-panel" id="panel-image" role="tabpanel" aria-labelledby="tab-image">
+        <div class="drop-zone" id="drop-zone">
+          <input type="file" id="image-file-input" accept="image/png, image/jpeg, image/jpg, image/webp"
+            class="file-input-hidden" />
+
+          <div class="drop-zone-idle" id="drop-zone-idle">
+            <div class="drop-icon-box" aria-hidden="true">
+              <svg class="drop-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <p class="drop-title"><strong>Click to upload</strong> or drag and drop screenshot</p>
+            <p class="drop-desc">PNG, JPG, or WEBP (Max 10 MB). Processed in-memory and immediately discarded.</p>
+          </div>
+
+          <!-- Active Preview Card -->
+          <div class="drop-zone-preview hidden" id="drop-zone-preview">
+            <div class="preview-img-box">
+              <img id="preview-image" src="" alt="Selected image preview" />
+            </div>
+            <div class="preview-meta">
+              <div class="file-info">
+                <span class="file-name" id="preview-filename">screenshot.png</span>
+                <span class="file-size" id="preview-filesize">1.2 MB</span>
+              </div>
+              <div class="preview-actions">
+                <button type="button" class="btn-preview-action" id="btn-replace-file">
+                  <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="1 4 1 10 7 10" />
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+                  </svg>
+                  <span>Replace</span>
+                </button>
+                <button type="button" class="btn-preview-action btn-remove-action" id="btn-remove-file">
+                  <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                  <span>Remove</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action & Configuration Bar -->
+      <div class="controls-bar">
+        <div class="language-picker">
+          <label for="language-select" class="picker-label">Output Language:</label>
+          <div class="select-wrapper">
+            <select id="language-select" class="select-input">
+              <option value="same" selected>Auto (Match Source Language)</option>
+              <option value="english">English</option>
+              <option value="hindi">सरल हिन्दी (Devanagari)</option>
+            </select>
+            <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="btn-submit">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <span class="btn-text" id="btn-submit-text">Verify Claims</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- Error Banner Callout -->
+    <div class="alert-banner hidden" id="error-banner" role="alert">
+      <div class="alert-icon-box">
+        <svg class="alert-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+      </div>
+      <div class="alert-content">
+        <strong id="error-title">Verification Notice</strong>
+        <p id="error-msg">Unable to complete analysis. Please verify your message or connection.</p>
+      </div>
+      <button type="button" class="alert-close" id="btn-close-error" aria-label="Close error message">
+        <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Loading & Multi-Step Verification Sequence -->
+    <section class="loading-section hidden" id="loading-card" aria-live="polite">
+      <div class="loading-box">
+        <div class="loader-visual">
+          <div class="loader-pulse-ring"></div>
+          <div class="loader-center-icon">
+            <svg class="loader-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+          </div>
+        </div>
+        <h3 class="loading-title" id="loading-title">Analyzing Health Information...</h3>
+        <p class="loading-subtitle" id="loading-step-desc">Connecting to verification engine...</p>
+
+        <!-- Step Progress Tracker -->
+        <div class="progress-track">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="progress-steps-list">
+          <div class="step-item active" id="step-1">
+            <span class="step-dot"></span>
+            <span class="step-text" id="step-1-text">Ingesting message & visual content</span>
+          </div>
+          <div class="step-item" id="step-2">
+            <span class="step-dot"></span>
+            <span class="step-text" id="step-2-text">Extracting discrete medical assertions</span>
+          </div>
+          <div class="step-item" id="step-3">
+            <span class="step-dot"></span>
+            <span class="step-text">Evaluating against established medical knowledge</span>
+          </div>
+          <div class="step-item" id="step-4">
+            <span class="step-dot"></span>
+            <span class="step-text">Assessing patient risk severity & guidance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section (Clinical Assessment Report) -->
+    <section class="results-section hidden" id="results-section" aria-label="Verification results">
+
+      <!-- Executive Summary Header Card -->
+      <div class="summary-hero-card">
+        <div class="summary-top-bar">
+          <div class="summary-badge-group">
+            <span class="badge-claims-count" id="claims-count-badge">0 Claims Verified</span>
+            <span class="badge-source-type" id="source-type-badge">Text Input</span>
+          </div>
+          <button type="button" class="btn-check-another" id="btn-new-check">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+            </svg>
+            <span>Verify Another</span>
+          </button>
+        </div>
+
+        <!-- Image OCR Split View Layout (If Image Source) -->
+        <div class="image-split-view hidden" id="image-split-view">
+          <div class="split-image-container">
+            <span class="split-label">Uploaded Screenshot</span>
+            <div class="split-thumbnail-box">
+              <img id="result-preview-image" src="" alt="Analyzed screenshot" />
+            </div>
+          </div>
+          <div class="split-text-container">
+            <div class="drawer-header" id="drawer-toggle">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <span class="drawer-title"><strong>Extracted Image Text</strong></span>
+              <svg class="drawer-arrow" id="drawer-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="drawer-body" id="drawer-body">
+              <p class="extracted-content" id="extracted-text-content"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-body">
+          <h3 class="summary-headline">Executive Summary</h3>
+          <p class="summary-paragraph" id="overall-summary-text"></p>
+        </div>
+
+        <div class="evidence-baseline-banner">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4" />
+            <path d="M12 8h.01" />
+          </svg>
+          <span><strong>Reference Framework:</strong> Evaluated against clinical consensus and public health guidelines (WHO, ICMR, CDC, MoHFW). Information aid only.</span>
+        </div>
+      </div>
+
+      <!-- Individual Claim Cards Container -->
+      <div class="claims-list" id="claims-list">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- WhatsApp Communication Response Card -->
+      <div class="whatsapp-card" id="whatsapp-card">
+        <div class="wa-header">
+          <div class="wa-icon-box">
+            <svg class="wa-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="wa-title">Verified WhatsApp Response Template</h3>
+            <p class="wa-subtitle">An objective, polite rebuttal ready to send back to whoever shared this claim.</p>
+          </div>
+        </div>
+
+        <div class="wa-bubble">
+          <p id="whatsapp-reply-text" class="wa-text"></p>
+        </div>
+
+        <div class="wa-actions">
+          <button type="button" class="btn-copy-wa" id="btn-copy-wa">
+            <svg class="wa-btn-svg" id="copy-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span id="copy-btn-text">Copy Response</span>
+          </button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-share-wa" id="btn-share-wa">
+            <svg class="wa-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+            <span>Open in WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Regulatory & Safety Notice -->
+    <footer class="site-footer">
+      <div class="disclaimer-card">
+        <h4 class="disclaimer-title">Regulatory & Health Information Notice</h4>
+        <p class="disclaimer-text">
+          <strong>Information Aid Only:</strong> Jaanch is an AI-assisted health claim verification tool and is
+          <strong>not a licensed medical practitioner</strong>. It does not provide individual medical diagnosis,
+          prescribe therapeutic regimens, or determine clinical dosages. Assessments reflect established medical
+          knowledge and health consensus at the time of evaluation. Never ignore professional medical advice or delay
+          seeking emergency medical care based on information from this platform. For personal medical decisions or
+          prescription queries, always consult a registered physician.
+        </p>
+        <div class="footer-meta">
+          <span>Jaanch Open Health Verification Framework</span>
+          <span>Stateless Execution • Multimodal AI Verification</span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- How It Works Modal -->
+  <div class="modal-backdrop hidden" id="modal-how-it-works" role="dialog" aria-modal="true"
+    aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <polyline points="9 12 11 14 15 10" />
+          </svg>
+          <h3 id="modal-title">How Jaanch Verifies Health Claims</h3>
+        </div>
+        <button type="button" class="btn-modal-close" id="btn-modal-close" aria-label="Close modal">
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="how-step">
+          <div class="how-num">1</div>
+          <div class="how-info">
+            <strong>Claim Atomization</strong>
+            <p>Splits long WhatsApp forwards, audio transcripts, or screenshot text into discrete, testable medical assertions.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">2</div>
+          <div class="how-info">
+            <strong>Evidence Cross-Referencing</strong>
+            <p>Evaluates each claim against peer-reviewed consensus (WHO, ICMR, CDC, Cochrane) to assign a calibrated 5-point verdict.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">3</div>
+          <div class="how-info">
+            <strong>Health Risk Severity Grading</strong>
+            <p>Calculates the potential harm if a claim is believed (Low, Moderate, Critical), highlighting emergency dangers like stopping essential medication.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">4</div>
+          <div class="how-info">
+            <strong>100% Stateless & Private</strong>
+            <p>No databases, no cookies, no accounts. Uploaded screenshots and messages are processed in-memory and immediately discarded.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary-sm" id="btn-modal-ok">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon" id="toast-icon">
+      <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+    </span>
+    <span class="toast-msg" id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
